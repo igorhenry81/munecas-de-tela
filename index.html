@@ -135,10 +135,10 @@ a{color:inherit}
 .proj{background:var(--pinkbg);background:linear-gradient(180deg,#FDEAF0,#FFF4EF)}
 .check-pill{background:#fff;border:1px solid #F1D6DE;margin:16px auto 0;color:var(--ink);font-size:14.5px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .check-pill .ok{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:inline-grid;place-items:center;font-size:12px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:46%;grid-template-rows:auto auto;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:44%;grid-template-rows:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:24px 20px 8px;scrollbar-width:none;max-width:1100px;margin:0 auto}
 .rail::-webkit-scrollbar{display:none}
-@media(min-width:700px){.rail{grid-auto-columns:23%}}
+@media(min-width:700px){.rail{grid-auto-columns:23%;gap:16px}}
 .pcard{scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #F1E0DC;box-shadow:0 8px 20px rgba(120,60,70,.08)}
 .pcard.prem{border:2px solid var(--gold);background:#FFF9EC}
 .pcard .ph{position:relative;aspect-ratio:1/1;background:#F6EFEA}
@@ -332,6 +332,22 @@ a{color:inherit}
 footer{background:var(--cream);text-align:center;padding:24px 20px 30px;font-size:13px;color:var(--text)}
 footer b{display:block;color:var(--ink);font-weight:900;margin-bottom:2px}
 
+
+/* tarjetas iguales */
+.pcard{display:flex;flex-direction:column;border:1px solid #F1E0DC}
+.pcard .ph{position:relative;overflow:hidden;aspect-ratio:6/5;height:auto}
+.pcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.pcard.pm .ph img{object-position:center 8%}
+.pcard.pr .ph img{object-position:center bottom}
+.pcard.pa .ph img{object-position:center 40%}
+.rail{align-items:start}
+.pcard .st{font-size:10px;padding:4px 9px}
+.pcard.pm .st{background:var(--gold);color:var(--wine)}
+.pcard.pr .st{background:#fff;color:var(--pink);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pcard.pa .st{background:var(--wine);color:#F3D98C}
+.pcard .tx{padding:10px 8px 12px}
+.pcard .tx b,.pcard .tx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 /* ---------- Barra fija inferior ---------- */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:2px dashed #F2A9BF;box-shadow:0 -8px 24px rgba(0,0,0,.1);
   padding:8px 14px 10px;transform:translateY(110%);transition:transform .3s}
@@ -387,12 +403,6 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
       <span class="tp-benefit">♾️ Acceso de por vida</span>
     </div>
     <div class="tp-offer" id="precio">
-      <div class="tp-cd-label">⏰ La oferta termina en</div>
-      <div class="tp-cd" aria-live="off">
-        <div class="tp-time"><span class="tp-num" data-t="m">15</span><span class="tp-unit">MIN</span></div>
-        <span class="tp-sep">:</span>
-        <div class="tp-time"><span class="tp-num" data-t="s">00</span><span class="tp-unit">SEG</span></div>
-      </div>
       <span class="tp-old">Antes US$ 51</span>
       <div class="tp-price-row"><span class="tp-price">US$ 9,90</span><span class="tp-off"><span>80%</span><span>OFF</span></span></div>
       <p class="tp-note">Pago único · Sin suscripciones · Acceso 100% online</p>
@@ -414,20 +424,20 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
     <div style="text-align:center"><span class="pill check-pill"><span class="ok">✓</span> Molde + clase paso a paso en video</span></div>
   </div>
   <div class="rail" id="rail">
-    <div class="pcard prem"><div class="ph"><img src="images/muneca-1-sm.webp" width="400" height="400" loading="lazy" alt="Muñeco Oto"><span class="st">★ CURSO</span><span class="num">1</span><span class="inc">Incluido</span></div><div class="tx"><b>Muñeco Oto</b><span>Muñeca base + clase</span></div></div>
-    <div class="pcard"><div class="ph"><img src="images/ropita-1-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Oto"><span class="num">2</span><span class="inc">Incluido</span></div><div class="tx"><b>Ropita de Oto</b><span>Jardinero, gorra y zapatitos</span></div></div>
-    <div class="pcard prem"><div class="ph"><img src="images/muneca-2-sm.webp" width="400" height="420" loading="lazy" alt="Muñeca Eva"><span class="st">★ CURSO</span><span class="num">3</span><span class="inc">Incluido</span></div><div class="tx"><b>Muñeca Eva</b><span>Muñeca base + clase</span></div></div>
-    <div class="pcard"><div class="ph"><img src="images/ropita-3-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Eva"><span class="num">4</span><span class="inc">Incluido</span></div><div class="tx"><b>Ropita de Eva</b><span>Vestido, gorro y zapatitos</span></div></div>
-    <div class="pcard prem"><div class="ph"><img src="images/muneca-3-sm.webp" width="400" height="420" loading="lazy" alt="Muñeca Mariana"><span class="st">★ CURSO</span><span class="num">5</span><span class="inc">Incluido</span></div><div class="tx"><b>Muñeca Mariana</b><span>Muñeca base + clase</span></div></div>
-    <div class="pcard"><div class="ph"><img src="images/ropita-4-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Mariana"><span class="num">6</span><span class="inc">Incluido</span></div><div class="tx"><b>Ropita de Mariana</b><span>Blusa, pantalón y bolsito</span></div></div>
-    <div class="pcard prem"><div class="ph"><img src="images/muneca-4-sm.webp" width="400" height="420" loading="lazy" alt="Muñeca Charlotte"><span class="st">★ CURSO</span><span class="num">7</span><span class="inc">Incluido</span></div><div class="tx"><b>Muñeca Charlotte</b><span>Muñeca base + clase</span></div></div>
-    <div class="pcard"><div class="ph"><img src="images/ropita-2-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Charlotte"><span class="num">8</span><span class="inc">Incluido</span></div><div class="tx"><b>Ropita de Charlotte</b><span>Abrigo, falda y gorrito</span></div></div>
-    <div class="pcard"><div class="ph"><img src="images/amigurumi-1-sm.webp" width="400" height="500" loading="lazy" alt="Amigurumi elfa"><span class="st">🎁 REGALO</span><span class="num">9</span><span class="inc">Incluido</span></div><div class="tx"><b>Amigurumi elfa</b><span>Mini curso de amigurumis</span></div></div>
-    <div class="pcard"><div class="ph"><img src="images/amigurumi-2-sm.webp" width="400" height="500" loading="lazy" alt="Amigurumi niño con ranita"><span class="st">🎁 REGALO</span><span class="num">10</span><span class="inc">Incluido</span></div><div class="tx"><b>Niño con ranita</b><span>Mini curso de amigurumis</span></div></div>
-    <div class="pcard"><div class="ph"><img src="images/amigurumi-3-sm.webp" width="400" height="500" loading="lazy" alt="Amigurumi frutillita"><span class="st">🎁 REGALO</span><span class="num">11</span><span class="inc">Incluido</span></div><div class="tx"><b>Muñeca frutillita</b><span>Mini curso de amigurumis</span></div></div>
-    <div class="pcard"><div class="ph"><img src="images/amigurumi-4-sm.webp" width="400" height="500" loading="lazy" alt="Amigurumi niña con perrito"><span class="st">🎁 REGALO</span><span class="num">12</span><span class="inc">Incluido</span></div><div class="tx"><b>Niña con perrito</b><span>Mini curso de amigurumis</span></div></div>
+    <div class="pcard pm"><div class="ph"><img src="images/muneca-1-sm.webp" width="400" height="400" loading="lazy" alt="Muñeco Oto"><span class="st">★ MUÑECA</span><span class="num">1</span></div><div class="tx"><b>Muñeco Oto</b><span>Muñeca + clase</span></div></div>
+    <div class="pcard pr"><div class="ph"><img src="images/ropita-1-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Oto"><span class="st">👗 ROPITA</span><span class="num">2</span></div><div class="tx"><b>Ropita de Oto</b><span>Ropita + molde</span></div></div>
+    <div class="pcard pm"><div class="ph"><img src="images/muneca-2-sm.webp" width="400" height="400" loading="lazy" alt="Muñeca Eva"><span class="st">★ MUÑECA</span><span class="num">3</span></div><div class="tx"><b>Muñeca Eva</b><span>Muñeca + clase</span></div></div>
+    <div class="pcard pr"><div class="ph"><img src="images/ropita-3-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Eva"><span class="st">👗 ROPITA</span><span class="num">4</span></div><div class="tx"><b>Ropita de Eva</b><span>Ropita + molde</span></div></div>
+    <div class="pcard pm"><div class="ph"><img src="images/muneca-3-sm.webp" width="400" height="400" loading="lazy" alt="Muñeca Mariana"><span class="st">★ MUÑECA</span><span class="num">5</span></div><div class="tx"><b>Muñeca Mariana</b><span>Muñeca + clase</span></div></div>
+    <div class="pcard pr"><div class="ph"><img src="images/ropita-4-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Mariana"><span class="st">👗 ROPITA</span><span class="num">6</span></div><div class="tx"><b>Ropita de Mariana</b><span>Ropita + molde</span></div></div>
+    <div class="pcard pm"><div class="ph"><img src="images/muneca-4-sm.webp" width="400" height="400" loading="lazy" alt="Muñeca Charlotte"><span class="st">★ MUÑECA</span><span class="num">7</span></div><div class="tx"><b>Muñeca Charlotte</b><span>Muñeca + clase</span></div></div>
+    <div class="pcard pr"><div class="ph"><img src="images/ropita-2-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Charlotte"><span class="st">👗 ROPITA</span><span class="num">8</span></div><div class="tx"><b>Ropita de Charlotte</b><span>Ropita + molde</span></div></div>
+    <div class="pcard pa"><div class="ph"><img src="images/amigurumi-1-sm.webp" width="400" height="400" loading="lazy" alt="Amigurumi elfa"><span class="st">🎁 REGALO</span><span class="num">9</span></div><div class="tx"><b>Amigurumi elfa</b><span>Mini curso de amigurumis</span></div></div>
+    <div class="pcard pa"><div class="ph"><img src="images/amigurumi-2-sm.webp" width="400" height="400" loading="lazy" alt="Niño con ranita"><span class="st">🎁 REGALO</span><span class="num">10</span></div><div class="tx"><b>Niño con ranita</b><span>Mini curso de amigurumis</span></div></div>
+    <div class="pcard pa"><div class="ph"><img src="images/amigurumi-3-sm.webp" width="400" height="400" loading="lazy" alt="Muñeca frutillita"><span class="st">🎁 REGALO</span><span class="num">11</span></div><div class="tx"><b>Muñeca frutillita</b><span>Mini curso de amigurumis</span></div></div>
+    <div class="pcard pa"><div class="ph"><img src="images/amigurumi-4-sm.webp" width="400" height="400" loading="lazy" alt="Niña con perrito"><span class="st">🎁 REGALO</span><span class="num">12</span></div><div class="tx"><b>Niña con perrito</b><span>Mini curso de amigurumis</span></div></div>
   </div>
-  <p class="swipe">👆 Desliza con el dedo para ver todos los modelos →</p>
+  <p class="swipe">👆 Desliza para ver las 4 muñecas, sus ropitas y los amigurumis →</p>
 
   <div class="wrap">
     <div class="incl">
@@ -676,13 +686,6 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
-
-/* Contador de 15 minutos (por visitante) */
-(function(){var K='mdt_deadline',d=0;try{d=+sessionStorage.getItem(K)||0}catch(e){}
-if(!d||d<Date.now()){d=Date.now()+15*60*1000;try{sessionStorage.setItem(K,d)}catch(e){}}
-var m=document.querySelector('[data-t="m"]'),s=document.querySelector('[data-t="s"]');
-function t(){var r=Math.max(0,Math.floor((d-Date.now())/1000));m.textContent=String(Math.floor(r/60)).padStart(2,'0');s.textContent=String(r%60).padStart(2,'0')}
-t();setInterval(t,1000)})();
 
 /* Barra fija: aparece al pasar la caja de precio */
 (function(){var b=document.getElementById('sticky'),p=document.getElementById('precio');
