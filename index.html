@@ -15,8 +15,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧵</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="preload" href="images/hero-sm.webp" as="image" type="image/webp" imagesrcset="images/hero-sm.webp 640w, images/hero-md.webp 800w, images/hero.webp 1024w" imagesizes="(min-width:640px) 560px, calc(100vw - 40px)" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&family=Assistant:wght@500;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="images/hero-sm.webp" as="image" type="image/webp" imagesrcset="images/hero-sm.webp 640w, images/hero-md.webp 800w, images/hero.webp 1024w" imagesizes="(min-width:680px) 648px, calc(100vw - 30px)" fetchpriority="high">
 <style>
 :root{
   --cream:#FFF7F2;--cream2:#FFFDF9;--ink:#3A2A2E;--text:#6B5A5E;--pink:#C7365F;--pink2:#E8547A;--pinkbg:#FCE7EE;
@@ -53,50 +53,83 @@ a{color:inherit}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .trust{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--text)}
 
-/* ---------- Cinta superior ---------- */
-.ticker{background:var(--pink);color:#fff;overflow:hidden;white-space:nowrap;font-weight:900;font-size:14px;letter-spacing:.6px;padding:10px 0}
-.ticker-track{display:inline-flex;animation:tick 28s linear infinite}
-.ticker span{display:inline-flex;align-items:center;gap:14px;padding-right:14px}
-.ticker b{background:var(--gold);color:var(--wine);border-radius:999px;padding:2px 12px}
-.ticker i{font-style:normal;opacity:.8}
-@keyframes tick{to{transform:translateX(-50%)}}
+/* ---------- Cinta superior (estilo Trapito) ---------- */
+.promo{width:100%;overflow:hidden;background:linear-gradient(90deg,#A93857,#BD4765,#D85E7D,#BD4765,#A93857);background-size:200% 100%;animation:promoGrad 8s linear infinite;box-shadow:0 3px 10px rgba(74,48,41,.15)}
+.promo-track{display:flex;align-items:center;width:max-content;white-space:nowrap;animation:promoSlide 22s linear infinite;padding:8px 0;font:600 13px/1.3 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 1px 3px rgba(74,48,41,.2)}
+.promo-item{display:inline-flex;align-items:center;flex-shrink:0;padding-right:32px}
+.promo-item a{color:inherit;text-decoration:none;display:inline-flex;align-items:center}
+.promo-hl{display:inline-block;margin:0 3px;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#F6C768,#F0B152);color:#4A3029;font-weight:800;box-shadow:0 2px 8px rgba(74,48,41,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.promo-star{color:#FFE4A5;font-size:11px;margin:0 8px}
+@keyframes promoSlide{to{transform:translateX(-50%)}}
+@keyframes promoGrad{to{background-position:200% 50%}}
 
-/* ---------- Hero ---------- */
-.hero{background:var(--cream);padding:18px 0 40px}
-.hero-img{border-radius:26px;overflow:hidden;box-shadow:0 16px 40px rgba(199,54,95,.16);border:6px solid #fff;position:relative}
-.hero-img .tag{position:absolute;left:12px;top:12px;background:var(--gold);color:var(--wine);font-weight:900;font-size:13px;border-radius:999px;padding:7px 14px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}
-.badge-o{border:1.5px solid #F2C6D3;color:var(--pink);background:#fff}
-.badge-g{background:var(--green);color:#fff}
-.hero h1{font-size:clamp(36px,10vw,52px);color:var(--pink)}
-.hero h1 .big{display:inline-block;font-size:1.18em;background:linear-gradient(transparent 62%,#FBD98B 62%);padding:0 4px}
-.hero .sub{font-size:19px;color:var(--ink);margin-top:14px;line-height:1.45}
-.hero .sub b{color:var(--green);font-weight:900}
-.hero .never{background:var(--greenbg);color:var(--green);margin-top:14px;font-size:15px;padding:9px 16px}
-.hero .small{color:var(--text);font-size:14.5px;margin-top:14px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.04)}
-
-/* Caja de precio */
-.price-card{background:#fff;border:2px solid #F4C9D5;border-radius:24px;padding:22px 20px 18px;margin-top:26px;box-shadow:0 14px 36px rgba(199,54,95,.12);text-align:center}
-.timer-lbl{color:var(--pink);font-weight:900;font-size:13px;letter-spacing:1.4px}
-.timer{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0 12px}
-.timer .box{background:var(--pinkbg);border-radius:14px;width:74px;padding:8px 0}
-.timer .n{font:800 34px/1 "Baloo 2",sans-serif;color:var(--pink);display:block}
-.timer .u{font-size:11px;font-weight:900;color:var(--text);letter-spacing:1px}
-.timer .sep{font:800 30px "Baloo 2",Nunito,sans-serif;color:var(--pink)}
-.old{color:#9B8A8E;text-decoration:line-through;font-weight:700;font-size:15px}
-.price{font:800 52px/1 "Baloo 2",sans-serif;color:var(--pink);margin:4px 0}
-.price small{font-size:.5em;vertical-align:.7em;margin-right:2px}
-.price-note{color:var(--text);font-size:13.5px}
-.intl{display:flex;gap:12px;align-items:center;text-align:left;background:#EEF5FF;border:1px solid #D4E5FB;border-radius:14px;padding:11px 14px;margin:16px 0}
-.intl .globe{font-size:26px}
-.intl b{display:block;font-size:14px;color:#1F4E95}
-.intl span{font-size:12.5px;color:#4D6A93}
-.gift-strip{display:flex;gap:12px;align-items:center;text-align:left;background:var(--wine);color:#fff;border-radius:14px;padding:12px 14px;margin-top:14px}
-.gift-strip .ico{font-size:24px}
-.gift-strip b{display:block;color:var(--gold);font-size:14.5px}
-.gift-strip span{font-size:12.5px;opacity:.9}
+/* ---------- Hero (estilo Trapito) ---------- */
+.hero{background:#F9F2ED;padding:14px 0 28px}
+.tp{--card:#FFFDFB;--tp-pink:#C9365D;--tp-pink2:#D84A70;--tp-green:#319B72;--tp-green2:#3DB283;--tp-brown:#493028;--tp-muted:#936D61;
+  width:calc(100% - 32px);max-width:648px;margin:0 auto;font-family:Assistant,Nunito,sans-serif;color:var(--tp-brown)}
+.tp-hero{position:relative;margin:0 0 10px}
+.tp-hero img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 8px 24px rgba(89,54,44,.1)}
+.tp-best{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border:2px solid rgba(255,255,255,.82);border-radius:999px;background:linear-gradient(135deg,#F8CE59,#E7A52B);color:#49321C;box-shadow:0 9px 19px rgba(84,50,18,.26);font-size:11px;font-weight:900;white-space:nowrap}
+.tp-best span{font-size:13px}
+.tp-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 18px}
+.tp-badge{display:inline-flex;align-items:center;justify-content:center;min-height:31px;padding:7px 13px;border-radius:999px;font-size:11px;line-height:1;font-weight:900;letter-spacing:.015em;white-space:nowrap}
+.tp-badge-o{background:#fff;color:var(--tp-pink);border:1px solid #EBCAD4;box-shadow:0 4px 12px rgba(92,56,46,.04)}
+.tp-badge-g{background:linear-gradient(180deg,var(--tp-green2),var(--tp-green));color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 14px rgba(49,155,114,.15)}
+.tp-title{margin:0 0 15px;color:var(--tp-pink);font-size:38px;line-height:.99;font-weight:800;letter-spacing:-.035em}
+.tp-title-intro{display:block;margin-bottom:3px;font-size:.8em;line-height:1.05;letter-spacing:-.025em}
+.tp-title-main{display:block;line-height:.98}
+.tp-impact{position:relative;display:inline-block;z-index:1;font-size:1.04em}
+.tp-impact::after{content:"";position:absolute;z-index:-1;left:-2px;right:-3px;bottom:2px;height:10px;border-radius:2px;background:rgba(241,201,119,.95)}
+.tp-impact-tela{font-size:1.09em}
+.tp-de{font-size:.75em;letter-spacing:-.02em}
+.tp-sub{max-width:570px;margin:0 0 16px;color:#087953;font-size:18px;line-height:1.45;font-weight:500}
+.tp-sub strong{font-weight:800}
+.tp-pill{display:table;margin-top:10px;padding:7px 13px;border-radius:999px;background:#E8F6EF;border:1px solid #BEE4D3;color:#1C7A57;font-size:14px;line-height:1.2;font-weight:800}
+.tp-desc{max-width:540px;margin:0 0 17px;color:var(--tp-muted);font-size:13px;line-height:1.55;font-weight:500}
+.tp-benefits{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+.tp-benefit{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:8px 12px;background:#fff;border:1px solid #EAD2C9;border-radius:999px;color:#47342D;font-size:12px;line-height:1;font-weight:700;box-shadow:0 4px 10px rgba(90,58,46,.04);white-space:nowrap}
+.tp-offer{position:relative;overflow:hidden;width:100%;padding:22px 16px 19px;border:2px solid transparent;border-radius:22px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(115deg,#F5C577 0%,#EE94AE 50%,#7FB89E 100%) border-box;text-align:center;box-shadow:0 10px 26px rgba(89,54,44,.08)}
+.tp-cd-label{margin:0 0 10px;color:var(--tp-pink);font-size:12px;font-weight:900;letter-spacing:.055em;text-transform:uppercase}
+.tp-cd{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 0 18px}
+.tp-time{min-width:71px;padding:11px 12px;background:#FFF8F3;border:1px solid #EFC985;border-radius:14px;box-shadow:0 7px 16px rgba(164,101,70,.06),inset 0 1px 0 rgba(255,255,255,.8)}
+.tp-num{display:block;color:var(--tp-pink);font-size:27px;line-height:1;font-weight:800;animation:tpBlink 1s ease-in-out infinite}
+.tp-unit{display:block;margin-top:5px;color:#A27D70;font-size:10px;line-height:1;letter-spacing:.08em;font-weight:800}
+.tp-sep{margin-bottom:11px;color:var(--tp-pink2);font-size:26px;line-height:1;font-weight:900;animation:tpBlink 1s ease-in-out infinite}
+.tp-old{display:block;margin:0 0 5px;color:#94776C;font-family:Georgia,serif;font-size:14px;text-decoration:line-through}
+.tp-price-row{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 7px}
+.tp-price{color:var(--tp-pink);font-size:36px;line-height:1;font-weight:800;letter-spacing:-.025em}
+.tp-off{display:flex;flex-direction:column;align-items:center;justify-content:center;width:42px;height:42px;background:#F4D48D;border-radius:11px;color:#8A7655;font-size:10.5px;line-height:1.03;font-weight:900;animation:tpPulse 1.8s ease-in-out infinite}
+.tp-note{margin:0 0 19px;color:#805E53;font-family:Georgia,serif;font-size:11.5px}
+.tp-actions{display:flex;flex-direction:column;gap:9px}
+.tp-pay{display:inline-flex;align-self:center;align-items:center;gap:8px;max-width:100%;padding:7px 13px 7px 10px;background:#F0F7FF;border:1px solid #D7E5F5;border-radius:10px}
+.tp-pay-ico{font-size:20px;line-height:1}
+.tp-pay-txt{color:#2B6098;font-size:12px;line-height:1.25;font-weight:800;text-align:left}
+.tp-pay-txt small{display:block;margin-top:1px;color:#6E96BC;font-size:10.5px;font-weight:600}
+.tp-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:13px 18px;border-radius:999px;background:linear-gradient(90deg,#4D99DC,#326EB9);box-shadow:0 12px 24px rgba(50,111,186,.2);color:#fff;font-size:15px;line-height:1.15;font-weight:800;text-decoration:none;animation:tpCta 2.4s ease-in-out infinite;transition:transform .13s,filter .18s}
+.tp-btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.tp-btn::after{content:"";position:absolute;top:0;left:-140%;width:70%;height:100%;transform:skewX(-24deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.1) 35%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.1) 65%,rgba(255,255,255,0));animation:tpShine 3.2s ease infinite;pointer-events:none}
+.tp-gift{position:relative;display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:13px;border:1px solid #B8902F;background:linear-gradient(145deg,#63152A,#3C0A17);box-shadow:0 8px 18px -12px rgba(40,6,16,.85)}
+.tp-gift::before{content:"";position:absolute;inset:3px;border:1px solid rgba(212,175,95,.28);border-radius:10px;pointer-events:none}
+.tp-gift-ico{font-size:19px;line-height:1;filter:drop-shadow(0 0 7px rgba(240,214,147,.45))}
+.tp-gift-txt{color:#F3D98C;font-size:12.5px;line-height:1.2;font-weight:900;text-align:left}
+.tp-gift-txt small{display:block;margin-top:2px;color:#CBA78F;font-size:10.5px;font-weight:600}
+.tp-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin-top:13px;color:#9A6D61;font-size:11px;line-height:1}
+.tp-trust span{white-space:nowrap}
+@keyframes tpBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.06)}}
+@keyframes tpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes tpCta{0%,100%{transform:scale(1)}50%{transform:scale(1.01)}}
+@keyframes tpShine{0%{left:-140%}55%,100%{left:160%}}
+@media(max-width:480px){
+  .promo-track{font-size:11.5px;padding:7px 0;letter-spacing:.055em}.promo-hl{padding:3px 8px}.promo-star{margin:0 6px}.promo-item{padding-right:24px}
+  .tp{width:calc(100% - 30px)}.tp-hero img{border-radius:18px}.tp-best{left:10px;top:10px;padding:6px 11px;font-size:10px}
+  .tp-title{font-size:37px;margin-bottom:14px}.tp-sub{font-size:16.5px;line-height:1.46}.tp-pill{font-size:13px;padding:6px 12px}
+  .tp-desc{font-size:12.5px}.tp-benefits{gap:6px;margin-bottom:20px}.tp-benefit{padding:7px 10px;font-size:11px}
+  .tp-badges{gap:7px;margin-bottom:17px}.tp-badge{font-size:9.5px;padding:7px 10px}
+  .tp-offer{padding:21px 14px 18px;border-radius:20px}.tp-price{font-size:34px}.tp-btn{min-height:51px;font-size:14px}
+  .tp-gift{padding:8px 11px;gap:8px}.tp-gift-txt{font-size:12px}.tp-trust{gap:8px;font-size:10px}
+}
+@media(max-width:375px){.tp{width:calc(100% - 24px)}.tp-title{font-size:34px}.tp-badge{font-size:8.3px}.tp-benefit{font-size:10px}.tp-btn{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.promo,.promo-track,.tp-num,.tp-sep,.tp-off,.tp-btn,.tp-btn::after{animation:none}}
 
 /* ---------- Proyectos (carrusel) ---------- */
 .proj{background:var(--pinkbg);background:linear-gradient(180deg,#FDEAF0,#FFF4EF)}
@@ -311,8 +344,6 @@ footer b{display:block;color:var(--ink);font-weight:900;margin-bottom:2px}
 .sticky .btn{padding:13px 18px;font-size:15px}
 
 @media(min-width:900px){
-  .hero .wrap{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-  .hero .hero-img{position:sticky;top:20px}
   .pain .wrap,.possible .wrap,.prof .wrap{max-width:1000px}
   .pain .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
   .pain .pain-img{grid-row:1/4;grid-column:2}
@@ -334,51 +365,43 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
 <body>
 
 <!-- CINTA SUPERIOR -->
-<div class="ticker" aria-label="Oferta por tiempo limitado">
-  <div class="ticker-track">
-    <span>🔥 OFERTA POR TIEMPO LIMITADO <i>✦</i> CURSO <b>MUÑECAS DE TELA</b> <i>✦</i> MÁS DE <b>40 CLASES EN VIDEO</b> <i>✦</i> 80% OFF <i>✦</i> EMPIEZA HOY <i>✦</i></span>
-    <span aria-hidden="true">🔥 OFERTA POR TIEMPO LIMITADO <i>✦</i> CURSO <b>MUÑECAS DE TELA</b> <i>✦</i> MÁS DE <b>40 CLASES EN VIDEO</b> <i>✦</i> 80% OFF <i>✦</i> EMPIEZA HOY <i>✦</i></span>
-  </div>
-</div>
+<div class="promo" aria-label="Oferta por tiempo limitado"><div class="promo-track"><div class="promo-item"><a href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">🔥 Oferta por tiempo limitado <span class="promo-star">✦</span> Curso <span class="promo-hl">Muñecas de Tela</span> <span class="promo-star">✦</span> Más de <span class="promo-hl">40 clases en video</span> <span class="promo-star">✦</span> <span class="promo-hl">80% OFF</span> <span class="promo-star">✦</span> Empieza hoy</a></div><div class="promo-item" aria-hidden="true"><a href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">🔥 Oferta por tiempo limitado <span class="promo-star">✦</span> Curso <span class="promo-hl">Muñecas de Tela</span> <span class="promo-star">✦</span> Más de <span class="promo-hl">40 clases en video</span> <span class="promo-star">✦</span> <span class="promo-hl">80% OFF</span> <span class="promo-star">✦</span> Empieza hoy</a></div><div class="promo-item" aria-hidden="true"><a href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">🔥 Oferta por tiempo limitado <span class="promo-star">✦</span> Curso <span class="promo-hl">Muñecas de Tela</span> <span class="promo-star">✦</span> Más de <span class="promo-hl">40 clases en video</span> <span class="promo-star">✦</span> <span class="promo-hl">80% OFF</span> <span class="promo-star">✦</span> Empieza hoy</a></div><div class="promo-item" aria-hidden="true"><a href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">🔥 Oferta por tiempo limitado <span class="promo-star">✦</span> Curso <span class="promo-hl">Muñecas de Tela</span> <span class="promo-star">✦</span> Más de <span class="promo-hl">40 clases en video</span> <span class="promo-star">✦</span> <span class="promo-hl">80% OFF</span> <span class="promo-star">✦</span> Empieza hoy</a></div><div class="promo-item" aria-hidden="true"><a href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">🔥 Oferta por tiempo limitado <span class="promo-star">✦</span> Curso <span class="promo-hl">Muñecas de Tela</span> <span class="promo-star">✦</span> Más de <span class="promo-hl">40 clases en video</span> <span class="promo-star">✦</span> <span class="promo-hl">80% OFF</span> <span class="promo-star">✦</span> Empieza hoy</a></div><div class="promo-item" aria-hidden="true"><a href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">🔥 Oferta por tiempo limitado <span class="promo-star">✦</span> Curso <span class="promo-hl">Muñecas de Tela</span> <span class="promo-star">✦</span> Más de <span class="promo-hl">40 clases en video</span> <span class="promo-star">✦</span> <span class="promo-hl">80% OFF</span> <span class="promo-star">✦</span> Empieza hoy</a></div></div></div>
 
 <!-- HERO -->
 <header class="hero">
-  <div class="wrap">
-    <div class="hero-img">
-      <img src="images/hero-sm.webp" srcset="images/hero-sm.webp 640w, images/hero-md.webp 800w, images/hero.webp 1024w" sizes="(min-width:640px) 560px, calc(100vw - 40px)" width="1024" height="827" alt="Mariana con sus muñecas de tela" fetchpriority="high">
-      <span class="tag">⭐ Curso completo en video</span>
+  <div class="tp">
+    <div class="tp-hero">
+      <img src="images/hero-sm.webp" srcset="images/hero-sm.webp 640w, images/hero-md.webp 800w, images/hero.webp 1024w" sizes="(min-width:680px) 648px, calc(100vw - 30px)" width="1024" height="827" alt="Mariana con sus muñecas de tela" fetchpriority="high">
+      <div class="tp-best"><span>☆</span> Curso completo en video</div>
     </div>
-    <div>
-      <div class="badges">
-        <span class="pill badge-o">+40 CLASES EN VIDEO</span>
-        <span class="pill badge-g">CURSO ONLINE · ACCESO DE POR VIDA</span>
+    <div class="tp-badges">
+      <span class="tp-badge tp-badge-o">+40 CLASES EN VIDEO</span>
+      <span class="tp-badge tp-badge-g">CURSO ONLINE · ACCESO DE POR VIDA</span>
+    </div>
+    <h1 class="tp-title"><span class="tp-title-intro">Aprende a Crear</span><span class="tp-title-main"><span class="tp-impact">MUÑECAS</span> <span class="tp-de">de</span> <span class="tp-impact tp-impact-tela">TELA</span></span></h1>
+    <p class="tp-sub">Los <strong>moldes</strong>, los <strong>materiales</strong> y el <strong>paso a paso en video</strong> para crear muñecas hermosas y bien terminadas. <span class="tp-pill">Aunque nunca hayas cosido 🧵</span></p>
+    <p class="tp-desc">Clases detalladas con la profesora Mariana: del primer corte de tela a los acabados finales, más ropitas, zapatitos y accesorios.</p>
+    <div class="tp-benefits">
+      <span class="tp-benefit">🎬 Clases en video</span>
+      <span class="tp-benefit">📱 Desde celular o PC</span>
+      <span class="tp-benefit">♾️ Acceso de por vida</span>
+    </div>
+    <div class="tp-offer" id="precio">
+      <div class="tp-cd-label">⏰ La oferta termina en</div>
+      <div class="tp-cd" aria-live="off">
+        <div class="tp-time"><span class="tp-num" data-t="m">15</span><span class="tp-unit">MIN</span></div>
+        <span class="tp-sep">:</span>
+        <div class="tp-time"><span class="tp-num" data-t="s">00</span><span class="tp-unit">SEG</span></div>
       </div>
-      <h1 class="h">Aprende a Crear<br><span class="big">MUÑECAS</span> de <span class="big">TELA</span></h1>
-      <p class="sub">Los <b>moldes</b>, los <b>materiales</b> y el <b>paso a paso en video</b> para crear muñecas hermosas y bien terminadas.</p>
-      <span class="pill never">Aunque nunca hayas cosido 🧵</span>
-      <p class="small">Clases detalladas con la profesora Mariana: del primer corte de tela a los acabados finales, más ropitas, zapatitos y accesorios.</p>
-      <div class="chips">
-        <span class="chip">🎬 Clases en video</span>
-        <span class="chip">📱 Desde celular o PC</span>
-        <span class="chip">♾️ Acceso de por vida</span>
-        <span class="chip">🎓 Certificado</span>
+      <span class="tp-old">Antes US$ 51</span>
+      <div class="tp-price-row"><span class="tp-price">US$ 9,90</span><span class="tp-off"><span>80%</span><span>OFF</span></span></div>
+      <p class="tp-note">Pago único · Sin suscripciones · Acceso 100% online</p>
+      <div class="tp-actions">
+        <div class="tp-pay"><span class="tp-pay-ico" aria-hidden="true">🌎</span><span class="tp-pay-txt">Compra internacional con Hotmart<small>Medios de pago disponibles según tu país</small></span></div>
+        <a class="tp-btn" href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">🌎 &nbsp;COMPRAR AHORA</a>
+        <div class="tp-gift"><span class="tp-gift-ico" aria-hidden="true">🎁</span><span class="tp-gift-txt">Regalo: Mini curso de Amigurumis<small>Y además 3 bonos incluidos con tu compra</small></span></div>
       </div>
-
-      <div class="price-card" id="precio">
-        <div class="timer-lbl">⏰ LA OFERTA TERMINA EN</div>
-        <div class="timer" aria-live="off">
-          <div class="box"><span class="n" data-t="m">15</span><span class="u">MIN</span></div>
-          <span class="sep">:</span>
-          <div class="box"><span class="n" data-t="s">00</span><span class="u">SEG</span></div>
-        </div>
-        <div class="old">Antes US$ 51</div>
-        <div class="price"><small>US$</small>9,90</div>
-        <p class="price-note">Pago único · Sin suscripciones · Acceso 100% online</p>
-        <div class="intl"><span class="globe">🌎</span><div><b>Compra internacional con Hotmart</b><span>Pagas en tu moneda, con los medios de pago de tu país</span></div></div>
-        <a class="btn btn-blue pulse" href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">🌎 COMPRAR AHORA</a>
-        <div class="gift-strip"><span class="ico">🎁</span><div><b>Regalo: Mini curso de Amigurumis</b><span>Y además 3 bonos incluidos con tu compra</span></div></div>
-        <div class="trust"><span>🔒 Pago seguro</span><span>⚡ Acceso inmediato</span><span>🛡️ Garantía de 30 días</span></div>
-      </div>
+      <div class="tp-trust"><span>🔒 Pago seguro</span><span>⚡ Acceso inmediato</span><span>🛡️ Garantía de 30 días</span></div>
     </div>
   </div>
 </header>
