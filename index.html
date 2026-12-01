@@ -213,7 +213,8 @@ a{color:inherit}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:8px;overflow:hidden}
 .step .im{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#fff}
-.step .im img{width:100%;height:100%;object-fit:cover}
+.step .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.step .im img.ropita{object-position:center 85%}
 .step .im i{position:absolute;top:7px;left:7px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--green);font-style:normal;font-weight:900;font-size:13px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .step b{display:block;font:800 20px/1.1 "Baloo 2",Nunito,sans-serif;margin:10px 4px 2px}
 .step span{display:block;font-size:13.5px;color:#E2F3EA;margin:0 4px 6px;line-height:1.35}
@@ -358,6 +359,28 @@ footer b{display:block;color:var(--ink);font-weight:900;margin-bottom:2px}
 .rail-btn:hover{background:#FFF1F4}
 .rail-prev{left:6px}.rail-next{right:6px}
 @media(max-width:560px){.rail-btn{width:36px;height:36px;font-size:21px}.rail-prev{left:4px}.rail-next{right:4px}}
+
+
+/* ---------- Oferta final (estilo Trapito) ---------- */
+.tof{background:#FFF6F1;--tof-pink:#C9365D;--tof-pink-light:#F6D7DF;--tof-mustard:#F0A93A;--tof-green-light:#E5F4EC;--tof-green-dark:#1F7A55;--tof-soft:#8A6B63}
+.tof-wrap{width:100%;max-width:680px;margin:0 auto;padding:42px 20px 50px}
+.tof-intro{position:relative;overflow:hidden;margin-bottom:22px;padding:24px 18px 22px;border:1px solid var(--tof-pink-light);border-radius:23px;background:radial-gradient(circle at 100% 0%,rgba(240,169,58,.17),transparent 38%),linear-gradient(145deg,#FFF8F3,#FFFDFB);box-shadow:0 16px 34px -24px rgba(89,52,42,.45);text-align:center}
+.tof-intro::after{content:"";position:absolute;bottom:0;left:18%;right:18%;height:4px;border-radius:999px 999px 0 0;background:linear-gradient(90deg,var(--tof-pink),var(--tof-mustard))}
+.tof-kicker{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:6px 12px;border-radius:999px;background:var(--tof-green-light);color:var(--tof-green-dark);font:900 11px/1 Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.tof-intro h2{max-width:520px;margin:0 auto 10px;color:#C94165;font:800 clamp(27px,7.4vw,35px)/1.05 "Baloo 2",Nunito,sans-serif;text-align:center}
+.tof-intro p{max-width:470px;margin:0 auto;color:var(--tof-soft);font:600 14px/1.5 Nunito,sans-serif}
+.tof-intro p strong{color:#A63C58}
+.tof-price-card{position:relative;overflow:hidden;padding:25px 18px 22px;border:2px solid var(--tof-pink);border-radius:22px;background:radial-gradient(circle at 90% -10%,rgba(232,84,122,.07),transparent 35%),linear-gradient(#FFFDFB,#FFF9F5);box-shadow:0 16px 35px -24px rgba(118,51,67,.5);text-align:center}
+.tof-price-card::before{content:"";position:absolute;width:150px;height:150px;top:-105px;right:-50px;border-radius:50%;background:rgba(240,169,58,.12)}
+.tof-country-tag{position:relative;display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#F7B84F,#EFA337);color:#654515;box-shadow:0 6px 14px -7px rgba(183,119,24,.55);font:900 10.5px/1 Nunito,sans-serif;text-transform:uppercase}
+.tof-old{margin:0 0 4px;color:#A78980;font:600 13px/1.3 Nunito,sans-serif;text-decoration:line-through}
+.tof-price{margin:0 0 10px;color:#C83C61;font:800 clamp(38px,10vw,46px)/1 "Baloo 2",Nunito,sans-serif}
+.tof-payment{margin:0 0 17px;color:#9A746A;font:600 12px/1.4 Nunito,sans-serif}
+.tof-buy{position:relative;overflow:hidden;display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;padding:14px 15px;border-radius:999px;background:linear-gradient(135deg,#EE5A7D,#D83D67);box-shadow:0 11px 22px -10px rgba(211,53,95,.65);color:#fff;font:900 14px/1.2 Nunito,sans-serif;text-decoration:none;text-align:center}
+.tof-buy::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:tofShine 3s ease-in-out infinite}
+@keyframes tofShine{0%{left:-70%}45%,100%{left:130%}}
+.tof-secure{margin:11px 0 0;color:#A08178;font:600 11px/1.4 Nunito,sans-serif}
+@media(prefers-reduced-motion:reduce){.tof-buy::after{animation:none}}
 
 /* ---------- Barra fija inferior ---------- */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:2px dashed #F2A9BF;box-shadow:0 -8px 24px rgba(0,0,0,.1);
@@ -538,7 +561,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
     <div class="steps">
       <div class="step"><div class="im"><img src="images/dor-materiales-sm.webp" width="400" height="267" loading="lazy" alt=""><i>1</i></div><b>Aprende</b><span>desde cero, sin experiencia previa</span></div>
       <div class="step"><div class="im"><img src="images/dor-cosiendo-sm.webp" width="400" height="267" loading="lazy" alt=""><i>2</i></div><b>Cose</b><span>tu primera muñeca siguiendo las clases</span></div>
-      <div class="step"><div class="im"><img src="images/ropita-3-sm.webp" width="400" height="400" loading="lazy" alt=""><i>3</i></div><b>Crea</b><span>ropitas y detalles que la hacen única</span></div>
+      <div class="step"><div class="im"><img class="ropita" src="images/ropita-3-sm.webp" width="400" height="400" loading="lazy" alt=""><i>3</i></div><b>Crea</b><span>ropitas y detalles que la hacen única</span></div>
       <div class="step"><div class="im"><img src="images/dor-ingresos-sm.webp" width="400" height="267" loading="lazy" alt=""><i>4</i></div><b>Emprende</b><span>vende tus muñecas desde casa</span></div>
     </div>
     <div class="week">Un hobby placentero hoy, que puede convertirse en tu propio emprendimiento mañana.</div>
@@ -556,28 +579,20 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
 </section>
 
 <!-- OFERTA -->
-<section class="sec offer" id="oferta">
-  <div class="wrap">
-    <div class="offer-top">
-      <span class="pill tagg">✦ TU PRÓXIMA MUÑECA EMPIEZA AQUÍ</span>
-      <h2 class="h">Empieza hoy con el curso completo de MUÑECAS de TELA</h2>
-      <p><b>Acceso inmediato</b> a todas las clases, los moldes y los bonos.</p>
+<section class="tof" id="oferta">
+  <div class="tof-wrap">
+    <div class="tof-intro">
+      <div class="tof-kicker">✦ Tu próxima muñeca empieza aquí</div>
+      <h2>Empieza hoy con el curso completo de MUÑECAS de TELA</h2>
+      <p><strong>Empieza hoy a crear tus muñecas</strong> con acceso completo a las clases en video y a todos los moldes descargables.</p>
     </div>
-    <div class="price-card big">
-      <span class="pill intl-tag">🌎 PRECIO INTERNACIONAL</span>
-      <ul class="stack">
-        <li><span>Curso de Muñecas de Tela</span><span>US$ 26</span></li>
-        <li><span>Acceso de por vida</span><span>US$ 5</span></li>
-        <li><span>Soporte VIP por WhatsApp</span><span>US$ 5</span></li>
-        <li><span>Clases nuevas y actualizaciones</span><span>US$ 10</span></li>
-        <li><span>Mini curso de Amigurumis</span><span>US$ 5</span></li>
-        <li class="free"><span>3 bonos exclusivos</span><span>GRATIS</span></li>
-      </ul>
-      <div class="old" style="margin-top:14px">Valor total: US$ 51</div>
-      <div class="price"><small>US$</small>9,90</div>
-      <p class="price-note" style="margin-bottom:16px">Hotmart te mostrará tu moneda y los medios de pago de tu país.</p>
-      <a class="btn btn-pink" href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10">QUIERO APROVECHAR LA OFERTA</a>
-      <div class="trust"><span>🔒 Pago seguro procesado por Hotmart</span></div>
+    <div class="tof-price-card">
+      <div class="tof-country-tag">🌎 Precio internacional</div>
+      <p class="tof-old">Antes US$ 51</p>
+      <p class="tof-price">US$ 9,90</p>
+      <p class="tof-payment">Hotmart mostrará la moneda y los medios de pago disponibles en tu país.</p>
+      <a href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10" class="tof-buy">QUIERO ACCEDER AL CURSO</a>
+      <p class="tof-secure">🔒 Pago seguro procesado por Hotmart</p>
     </div>
   </div>
 </section>
