@@ -135,10 +135,10 @@ a{color:inherit}
 .proj{background:var(--pinkbg);background:linear-gradient(180deg,#FDEAF0,#FFF4EF)}
 .check-pill{background:#fff;border:1px solid #F1D6DE;margin:16px auto 0;color:var(--ink);font-size:14.5px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .check-pill .ok{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:inline-grid;place-items:center;font-size:12px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:44%;grid-template-rows:auto auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:36%;grid-template-rows:auto auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:24px 20px 8px;scrollbar-width:none;max-width:1100px;margin:0 auto}
 .rail::-webkit-scrollbar{display:none}
-@media(min-width:700px){.rail{grid-auto-columns:23%;gap:16px}}
+@media(min-width:700px){.rail{grid-auto-columns:18%;gap:14px}}
 .pcard{scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #F1E0DC;box-shadow:0 8px 20px rgba(120,60,70,.08)}
 .pcard.prem{border:2px solid var(--gold);background:#FFF9EC}
 .pcard .ph{position:relative;aspect-ratio:1/1;background:#F6EFEA}
@@ -348,7 +348,7 @@ footer b{display:block;color:var(--ink);font-weight:900;margin-bottom:2px}
 .pcard.pa .st{background:var(--wine);color:#F3D98C}
 .pcard .tx{padding:10px 8px 12px}
 .pcard .tx b,.pcard .tx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:480px){.pcard .tx b{font-size:13px}.pcard .tx span{font-size:11.5px}}
+@media(max-width:480px){.pcard .tx{padding:8px 6px 9px}.pcard .tx b{font-size:12px}.pcard .tx span{font-size:10.5px}.pcard .st{font-size:8.5px;padding:3px 7px}.pcard .num{width:22px;height:22px;font-size:11px}}
 
 
 /* flechas y arrastre del carrusel */
@@ -507,7 +507,6 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
     <div style="text-align:center"><span class="pill check-pill"><span class="ok">✓</span> Molde + clase paso a paso en video</span></div>
   </div>
   <div class="rail-wrap">
-  <button type="button" class="rail-btn rail-prev" aria-label="Ver anteriores">‹</button>
   <div class="rail" id="rail">
     <div class="pcard pm"><div class="ph"><img src="images/muneca-1-sm.webp" width="400" height="400" loading="lazy" alt="Muñeco Oto"><span class="st">★ MUÑECA</span><span class="num">1</span></div><div class="tx"><b>Muñeco Oto</b><span>Muñeca + clase</span></div></div>
     <div class="pcard pr"><div class="ph"><img src="images/ropita-1-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Oto"><span class="st">👗 ROPITA</span><span class="num">2</span></div><div class="tx"><b>Ropita de Oto</b><span>Ropita + molde</span></div></div>
@@ -522,7 +521,6 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
     <div class="pcard pa"><div class="ph"><img src="images/amigurumi-3-sm.webp" width="400" height="400" loading="lazy" alt="Muñeca frutillita"><span class="st">🎁 REGALO</span><span class="num">11</span></div><div class="tx"><b>Muñeca frutillita</b><span>Mini curso de amigurumis</span></div></div>
     <div class="pcard pa"><div class="ph"><img src="images/amigurumi-4-sm.webp" width="400" height="400" loading="lazy" alt="Niña con perrito"><span class="st">🎁 REGALO</span><span class="num">12</span></div><div class="tx"><b>Niña con perrito</b><span>Mini curso de amigurumis</span></div></div>
   </div>
-  <button type="button" class="rail-btn rail-next" aria-label="Ver siguientes">›</button>
   </div>
   <p class="swipe">👆 Desliza para ver las 4 muñecas, sus ropitas y los amigurumis →</p>
 
@@ -779,8 +777,6 @@ document.getElementById('y').textContent=new Date().getFullYear();
 /* Carrusel de muñecas: flechas + arrastre con el mouse */
 (function(){var r=document.getElementById('rail');if(!r)return;
 var step=function(){var c=r.querySelector('.pcard');return c?c.offsetWidth+16:300};
-document.querySelector('.rail-prev').onclick=function(){r.scrollBy({left:-step()*2,behavior:'smooth'})};
-document.querySelector('.rail-next').onclick=function(){r.scrollBy({left:step()*2,behavior:'smooth'})};
 var down=false,x0=0,s0=0,moved=0;
 r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=r.scrollLeft;r.classList.add('drag')});
 window.addEventListener('pointermove',function(e){if(!down)return;moved=Math.abs(e.clientX-x0);r.scrollLeft=s0-(e.clientX-x0)});
@@ -798,7 +794,6 @@ var hold=function(ms){pausedUntil=performance.now()+ms};
 r.addEventListener('touchstart',function(){touching=true},{passive:true});
 r.addEventListener('touchend',function(){touching=false;hold(1500)},{passive:true});
 r.addEventListener('touchcancel',function(){touching=false;hold(1500)},{passive:true});
-document.querySelectorAll('.rail-btn').forEach(function(b){b.addEventListener('click',function(){hold(1800)})});
 new IntersectionObserver(function(en){visible=en[0].isIntersecting},{threshold:.3}).observe(r);
 function tick(now){var dt=last?Math.min(now-last,100):0;last=now;
 var max=r.scrollWidth-r.clientWidth;
