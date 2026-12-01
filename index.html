@@ -348,6 +348,17 @@ footer b{display:block;color:var(--ink);font-weight:900;margin-bottom:2px}
 .pcard .tx{padding:10px 8px 12px}
 .pcard .tx b,.pcard .tx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+
+/* flechas y arrastre del carrusel */
+.rail-wrap{position:relative;max-width:1100px;margin:0 auto}
+.rail{cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail.drag img{pointer-events:none}
+.rail-btn{position:absolute;top:calc(50% - 10px);z-index:5;width:42px;height:42px;border:1px solid #F1CCD6;border-radius:50%;background:#fff;color:var(--pink);font:900 24px/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(120,60,70,.18);transform:translateY(-50%);display:grid;place-items:center;padding-bottom:3px}
+.rail-btn:hover{background:#FFF1F4}
+.rail-prev{left:6px}.rail-next{right:6px}
+@media(max-width:560px){.rail-btn{width:36px;height:36px;font-size:21px}.rail-prev{left:4px}.rail-next{right:4px}}
+
 /* ---------- Barra fija inferior ---------- */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:2px dashed #F2A9BF;box-shadow:0 -8px 24px rgba(0,0,0,.1);
   padding:8px 14px 10px;transform:translateY(110%);transition:transform .3s}
@@ -423,6 +434,8 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
     <h2 class="h h2">Estas son las muñecas que vas a poder crear</h2>
     <div style="text-align:center"><span class="pill check-pill"><span class="ok">✓</span> Molde + clase paso a paso en video</span></div>
   </div>
+  <div class="rail-wrap">
+  <button type="button" class="rail-btn rail-prev" aria-label="Ver anteriores">‹</button>
   <div class="rail" id="rail">
     <div class="pcard pm"><div class="ph"><img src="images/muneca-1-sm.webp" width="400" height="400" loading="lazy" alt="Muñeco Oto"><span class="st">★ MUÑECA</span><span class="num">1</span></div><div class="tx"><b>Muñeco Oto</b><span>Muñeca + clase</span></div></div>
     <div class="pcard pr"><div class="ph"><img src="images/ropita-1-sm.webp" width="400" height="400" loading="lazy" alt="Ropita de Oto"><span class="st">👗 ROPITA</span><span class="num">2</span></div><div class="tx"><b>Ropita de Oto</b><span>Ropita + molde</span></div></div>
@@ -436,6 +449,8 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
     <div class="pcard pa"><div class="ph"><img src="images/amigurumi-2-sm.webp" width="400" height="400" loading="lazy" alt="Niño con ranita"><span class="st">🎁 REGALO</span><span class="num">10</span></div><div class="tx"><b>Niño con ranita</b><span>Mini curso de amigurumis</span></div></div>
     <div class="pcard pa"><div class="ph"><img src="images/amigurumi-3-sm.webp" width="400" height="400" loading="lazy" alt="Muñeca frutillita"><span class="st">🎁 REGALO</span><span class="num">11</span></div><div class="tx"><b>Muñeca frutillita</b><span>Mini curso de amigurumis</span></div></div>
     <div class="pcard pa"><div class="ph"><img src="images/amigurumi-4-sm.webp" width="400" height="400" loading="lazy" alt="Niña con perrito"><span class="st">🎁 REGALO</span><span class="num">12</span></div><div class="tx"><b>Niña con perrito</b><span>Mini curso de amigurumis</span></div></div>
+  </div>
+  <button type="button" class="rail-btn rail-next" aria-label="Ver siguientes">›</button>
   </div>
   <p class="swipe">👆 Desliza para ver las 4 muñecas, sus ropitas y los amigurumis →</p>
 
@@ -686,6 +701,18 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
+
+/* Carrusel de muñecas: flechas + arrastre con el mouse */
+(function(){var r=document.getElementById('rail');if(!r)return;
+var step=function(){var c=r.querySelector('.pcard');return c?c.offsetWidth+16:300};
+document.querySelector('.rail-prev').onclick=function(){r.scrollBy({left:-step()*2,behavior:'smooth'})};
+document.querySelector('.rail-next').onclick=function(){r.scrollBy({left:step()*2,behavior:'smooth'})};
+var down=false,x0=0,s0=0,moved=0;
+r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=r.scrollLeft;r.classList.add('drag')});
+window.addEventListener('pointermove',function(e){if(!down)return;moved=Math.abs(e.clientX-x0);r.scrollLeft=s0-(e.clientX-x0)});
+window.addEventListener('pointerup',function(){if(!down)return;down=false;r.classList.remove('drag')});
+r.addEventListener('click',function(e){if(moved>5){e.preventDefault();e.stopPropagation()}},true);
+r.addEventListener('dragstart',function(e){e.preventDefault()});})();
 
 /* Barra fija: aparece al pasar la caja de precio */
 (function(){var b=document.getElementById('sticky'),p=document.getElementById('precio');
