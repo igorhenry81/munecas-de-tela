@@ -382,6 +382,54 @@ footer b{display:block;color:var(--ink);font-weight:900;margin-bottom:2px}
 .tof-secure{margin:11px 0 0;color:#A08178;font:600 11px/1.4 Nunito,sans-serif}
 @media(prefers-reduced-motion:reduce){.tof-buy::after{animation:none}}
 
+
+/* ---------- Confianza y pago (estilo Trapito) ---------- */
+.tcf{--c-pink:#C84365;--c-green:#3FA47A;--c-green-dark:#257A57;--c-brown:#563B34;--c-soft:#967268;--c-line:#EFE1DA;width:100%;overflow:hidden;background:#FFFDF9;font-family:Nunito,sans-serif;color:var(--c-brown)}
+.tc-wrap{width:100%;max-width:600px;margin:0 auto;padding:46px 20px}
+.tc-head{text-align:center;margin-bottom:28px}
+.tc-shield{display:block;width:52px;height:52px;margin:0 auto 16px}
+.tc-trust-title{text-wrap:balance;margin:0 auto 8px;text-align:center;color:var(--c-pink);font:800 clamp(25px,7vw,31px)/1.08 "Baloo 2",Nunito,sans-serif}
+.tc-trust-title span{color:var(--c-green-dark)}
+.tc-trust-sub{max-width:380px;margin:0 auto;color:var(--c-soft);text-align:center;font:600 13px/1.5 Nunito,sans-serif}
+.tc-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 26px;padding:16px 4px;background:#fff;border:1px solid var(--c-line);border-radius:16px}
+.tc-feature{min-width:0;padding:0 6px;text-align:center;border-right:1px solid var(--c-line)}
+.tc-feature:last-child{border-right:0}
+.tc-feature svg{display:block;width:22px;height:22px;margin:0 auto 7px}
+.tc-feature b{display:block;color:#5E443C;font:800 11px/1.25 Nunito,sans-serif}
+.tc-pay-head{margin:0 0 14px;text-align:center}
+.tc-pay-label{display:inline-block;margin:0 0 7px;color:var(--c-green-dark);font:900 10.5px/1 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.tc-pay-title{margin:0;color:var(--c-pink);text-align:center;font:800 clamp(21px,5.8vw,25px)/1.12 "Baloo 2",Nunito,sans-serif}
+.tc-method{display:flex;align-items:center;gap:11px;margin:0 0 14px;padding:14px 15px;background:#fff;border:1px solid #CFE8DC;border-radius:16px;box-shadow:0 10px 24px -20px rgba(37,122,87,.6)}
+.tc-method-check{flex:0 0 26px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,var(--c-green),var(--c-green-dark));color:#fff;font:900 12px/1 Nunito,sans-serif}
+.tc-method-copy{min-width:0;flex:1}
+.tc-method-copy b{display:block;margin-bottom:2px;color:var(--c-green-dark);font:800 13px/1.3 Nunito,sans-serif}
+.tc-method-copy small{display:block;color:var(--c-soft);font:600 11.5px/1.4 Nunito,sans-serif}
+.tc-logos{margin:0 0 14px;padding:15px 13px 13px;background:#fff;border:1px solid var(--c-line);border-radius:16px}
+.tc-logos-title{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 13px;color:#8E7168;font:800 10px/1 Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tc-logos-title svg{width:13px;height:13px;flex:0 0 13px}
+.tc-brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tc-brand{min-width:0;height:54px;display:flex;align-items:center;justify-content:center;padding:6px 8px;border:1px solid #EFE7E3;border-radius:11px;background:#fff}
+.tc-brand img{display:block;width:auto;max-width:100%;max-height:38px;object-fit:contain}
+.tc-more-pay{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:11px 13px;background:linear-gradient(125deg,#F1FAF5,#FFF9F5);border:1px solid #D6EBDF;border-radius:12px}
+.tc-more-pay-number{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:49px;height:34px;padding:0 8px;border-radius:10px;background:linear-gradient(135deg,var(--c-green),var(--c-green-dark));color:#fff;font:900 16px/1 Nunito,sans-serif}
+.tc-more-pay-copy{color:var(--c-green-dark);font:900 12.5px/1.25 Nunito,sans-serif}
+.tc-more-pay-copy small{display:block;margin-top:2px;color:var(--c-soft);font:600 11px/1.4 Nunito,sans-serif}
+.tc-world{margin:0 0 20px;padding:14px 13px;background:#fff;border:1px solid var(--c-line);border-radius:16px;text-align:center}
+.tc-world-title{margin:0 0 10px;color:var(--c-green-dark);font:900 10px/1.3 Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tc-flags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:9px}
+.tc-flag{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border:1px solid #EDE1DB;border-radius:999px;background:#FFF9F5;color:#6B544C;font:800 10px/1 Nunito,sans-serif}
+.tc-flag em{font-style:normal;font-size:12px;line-height:1}
+.tc-world-note{margin:0;color:#9A776D;font:600 11px/1.45 Nunito,sans-serif;text-align:center}
+.tc-refund{margin:0 0 22px;padding:13px 15px;border:1px solid #EBD9D1;border-left:3px solid #E5B96A;border-radius:12px;background:#FFFCF7;color:#8A6B50;font:600 11.5px/1.6 Nunito,sans-serif}
+.tc-refund strong{color:#6F5236;font-weight:900}
+.tc-actions{display:flex;flex-direction:column;gap:8px}
+.tc-button{position:relative;overflow:hidden;display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;gap:7px;padding:14px 16px;border-radius:999px;color:#fff;font:900 14px/1.2 Nunito,sans-serif;text-align:center;text-decoration:none;transition:transform .15s,filter .18s}
+.tc-button:hover{filter:brightness(1.04)}
+.tc-blue{background:linear-gradient(135deg,#4798E8,#2869BA);box-shadow:0 11px 22px -10px rgba(40,105,186,.5)}
+.tc-primary::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;transform:skewX(-20deg);background:linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent);animation:tofShine 3.2s ease-in-out infinite;pointer-events:none}
+.tc-mini{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px;color:#A17B70;font:700 10.5px/1.2 Nunito,sans-serif}
+@media(min-width:600px){.tc-wrap{padding:56px 28px}.tc-brands{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.tc-brand{height:60px}.tc-feature b{font-size:12px}}
+
 /* ---------- Barra fija inferior ---------- */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:2px dashed #F2A9BF;box-shadow:0 -8px 24px rgba(0,0,0,.1);
   padding:8px 14px 10px;transform:translateY(110%);transition:transform .3s}
@@ -612,29 +660,39 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
   </div>
 </section>
 
-<!-- PROTECCIÓN Y PAGO -->
-<section class="sec" style="padding-top:20px">
-  <div class="wrap" style="text-align:center">
-    <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-    <h2 class="h h2">Tu compra está<br><span class="green">100% protegida</span></h2>
-    <div class="tri"><div><i>🔒</i>Pago 100% seguro</div><div><i>⚡</i>Acceso inmediato</div><div><i>🛡️</i>Garantía de 30 días</div></div>
-    <div class="garantia" style="text-align:left">
-      <img src="images/garantia.webp" width="210" height="300" loading="lazy" alt="Garantía de satisfacción">
-      <div><b>¡Compra con tranquilidad!</b><p>Si por cualquier motivo no quedas satisfecha con el contenido, puedes solicitar el reembolso del 100% dentro de los 30 días posteriores a tu compra.</p></div>
+<!-- PROTECCIÓN Y PAGO (estilo Trapito) -->
+<section class="tcf">
+  <div class="tc-wrap">
+    <div class="tc-head">
+      <svg class="tc-shield" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 L41 11 V24 C41 34 33.5 41.5 24 44 C14.5 41.5 7 34 7 24 V11 Z" fill="#E4F5EC" stroke="#3FA47A" stroke-width="2.2" stroke-linejoin="round"/><path d="M16.5 24.5 L21.5 29.5 L31.5 19" stroke="#257A57" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 class="tc-trust-title">Tu compra está <span>100% protegida</span></h2>
+      <p class="tc-trust-sub">Pago procesado por Hotmart y garantía de 30 días.</p>
     </div>
-
-    <div class="payh">
-      <div class="eyebrow">Medios de pago seguros</div>
-      <h2 class="h" style="font-size:clamp(24px,6.4vw,32px)">Compra de forma simple y segura</h2>
+    <div class="tc-features">
+      <div class="tc-feature"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="#E4F5EC" stroke="#3FA47A" stroke-width="1.8"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" stroke="#3FA47A" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.4" r="1.5" fill="#257A57"/></svg><b>Pago 100% seguro</b></div>
+      <div class="tc-feature"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.2 3 L5.5 13.6h5.1L10 21l8-10.8h-5.3z" fill="#FDF0D9" stroke="#E0A33C" stroke-width="1.8" stroke-linejoin="round"/></svg><b>Acceso inmediato</b></div>
+      <div class="tc-feature"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="#FDE8EE" stroke="#D56B82" stroke-width="1.8"/><path d="M8.3 12.3 L10.9 14.9 L15.9 9.4" stroke="#C84365" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Garantía de 30 días</b></div>
     </div>
-    <div class="pay-row" style="text-align:left"><span class="c">✓</span><div><b>Pago internacional con Hotmart</b><span>Hotmart te muestra la moneda y los medios de pago disponibles para tu compra.</span></div></div>
-    <div class="logos"><img src="images/logos-pago.webp" width="702" height="53" loading="lazy" alt="PayPal, Visa, Mastercard, Discover, American Express, Efecty, OXXO y más"></div>
-    <div class="countries">
-      <h4>DISPONIBLE EN TODO EL MUNDO</h4>
-      <div class="t"><span>🇲🇽 México</span><span>🇨🇴 Colombia</span><span>🇨🇱 Chile</span><span>🇵🇪 Perú</span><span>🇦🇷 Argentina</span><span>🇪🇨 Ecuador</span><span>🇺🇸 EE.UU.</span><span>🇪🇸 España</span><span>+ muchos países</span></div>
-      <p>Cada país ve su moneda y sus medios de pago al entrar al checkout.</p>
+    <div class="tc-pay-head"><span class="tc-pay-label">Medios de pago seguros</span><h2 class="tc-pay-title">Compra de forma simple y segura</h2></div>
+    <div class="tc-method"><div class="tc-method-check">✓</div><div class="tc-method-copy"><b>Pago internacional con Hotmart</b><small>Hotmart te muestra la moneda y los medios de pago disponibles para tu compra.</small></div></div>
+    <div class="tc-logos">
+      <div class="tc-logos-title"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="#8E7168" stroke-width="1.9"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" stroke="#8E7168" stroke-width="1.9" stroke-linecap="round"/></svg> Medios de pago aceptados</div>
+      <div class="tc-brands">
+        <div class="tc-brand"><img src="images/pago-visa.webp" alt="Visa" width="79" height="53" loading="lazy"></div>
+        <div class="tc-brand"><img src="images/pago-mastercard.webp" alt="Mastercard" width="79" height="53" loading="lazy"></div>
+        <div class="tc-brand"><img src="images/pago-paypal.webp" alt="PayPal" width="79" height="53" loading="lazy"></div>
+        <div class="tc-brand"><img src="images/pago-amex.webp" alt="American Express" width="79" height="53" loading="lazy"></div>
+      </div>
+      <div class="tc-more-pay"><span class="tc-more-pay-number">+4</span><div class="tc-more-pay-copy">¡Y más medios de pago para elegir!<small>Opciones según tu país y el checkout.</small></div></div>
     </div>
-    <div style="margin-top:20px"><a class="btn btn-blue" href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10" style="text-transform:none">🌎 Comprar desde mi país</a></div>
+    <div class="tc-world">
+      <div class="tc-world-title">Disponible en todo el mundo</div>
+      <div class="tc-flags"><div class="tc-flag"><em>🇲🇽</em> México</div><div class="tc-flag"><em>🇨🇴</em> Colombia</div><div class="tc-flag"><em>🇨🇱</em> Chile</div><div class="tc-flag"><em>🇵🇪</em> Perú</div><div class="tc-flag"><em>🇦🇷</em> Argentina</div><div class="tc-flag"><em>🇪🇨</em> Ecuador</div><div class="tc-flag"><em>🇺🇸</em> EE.UU.</div><div class="tc-flag"><em>🇪🇸</em> España</div><div class="tc-flag">+ muchos países</div></div>
+      <p class="tc-world-note">Cada país ve su moneda y sus medios de pago al entrar al checkout.</p>
+    </div>
+    <div class="tc-refund"><strong>Garantía de 30 días:</strong> si por cualquier motivo no quedas satisfecha con el contenido, puedes solicitar el reembolso del 100% dentro de los 30 días posteriores a tu compra.</div>
+    <div class="tc-actions"><a href="https://pay.hotmart.com/G106339946C?off=4d2rgxch&amp;checkoutMode=10" class="tc-button tc-blue tc-primary">🌎 Comprar desde mi país</a></div>
+    <div class="tc-mini"><span>🔒 Pago seguro</span><span>⚡ Acceso inmediato</span><span>♾️ Acceso de por vida</span></div>
   </div>
 </section>
 
