@@ -787,17 +787,19 @@ window.addEventListener('pointerup',function(){if(!down)return;down=false;r.clas
 r.addEventListener('click',function(e){if(moved>5){e.preventDefault();e.stopPropagation()}},true);
 r.addEventListener('dragstart',function(e){e.preventDefault()});})();
 
-/* Carrusel de muñecas: avance automático en celular (pausa al tocar) */
+/* Carrusel de muñecas: avance automático en celular hasta el final; si la persona lo mueve, retoma al soltar */
 (function(){var r=document.getElementById('rail');if(!r)return;
 if(!matchMedia('(max-width:759px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var paused=false,visible=false,t=null;
-var pause=function(){paused=true;clearTimeout(t);t=setTimeout(function(){paused=false},4000)};
-['touchstart','pointerdown','wheel'].forEach(function(e){r.addEventListener(e,pause,{passive:true})});
-document.querySelectorAll('.rail-btn').forEach(function(b){b.addEventListener('click',pause)});
+var touching=false,paused=false,visible=false,t=null;
+var hold=function(ms){paused=true;clearTimeout(t);t=setTimeout(function(){paused=false},ms)};
+r.addEventListener('touchstart',function(){touching=true;paused=true;clearTimeout(t)},{passive:true});
+r.addEventListener('touchend',function(){touching=false;hold(1500)},{passive:true});
+r.addEventListener('touchcancel',function(){touching=false;hold(1500)},{passive:true});
+document.querySelectorAll('.rail-btn').forEach(function(b){b.addEventListener('click',function(){hold(2500)})});
 new IntersectionObserver(function(en){visible=en[0].isIntersecting},{threshold:.3}).observe(r);
-setInterval(function(){if(paused||!visible||document.hidden)return;
-var c=r.querySelector('.pcard');var step=c?c.offsetWidth+12:200;
-if(r.scrollLeft+r.clientWidth>=r.scrollWidth-5){r.scrollTo({left:0,behavior:'smooth'})}else{r.scrollBy({left:step,behavior:'smooth'})}},2200);})();
+setInterval(function(){if(touching||paused||!visible||document.hidden)return;
+if(r.scrollLeft+r.clientWidth>=r.scrollWidth-5)return;
+var c=r.querySelector('.pcard');r.scrollBy({left:c?c.offsetWidth+12:200,behavior:'smooth'})},2200);})();
 
 /* Barra fija: aparece al pasar la caja de precio */
 (function(){var b=document.getElementById('sticky'),p=document.getElementById('precio');
