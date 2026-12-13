@@ -2,3 +2,5 @@
 
 html,body{overflow-x:clip;max-width:100%}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
+@media(max-width:560px){.testimonial-rail{width:100vw;max-width:none;margin-inline:calc(50% - 50vw)}.testimonial-rail .rail{gap:14px;padding-inline:16px;scroll-padding-inline:16px}.testimonial-card{flex-basis:70vw;scroll-snap-align:start}.testimonial-card:last-child{scroll-snap-align:end}}
+@media(min-width:561px){.testimonial-rail .rail{scroll-snap-type:x proximity}.testimonial-card{scroll-snap-align:start}.testimonial-rail .rail{scroll-padding-inline:45px}}
