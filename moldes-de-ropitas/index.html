@@ -51,7 +51,8 @@
   .hero-grid{display:grid;gap:32px;align-items:center}
   .hero p.lead{margin:16px 0 26px}
   .collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .collage img{border-radius:14px;aspect-ratio:1/1;object-fit:cover;width:100%;box-shadow:var(--shadow);background:#eee}
+  .collage-one{grid-template-columns:1fr}
+.collage img{border-radius:14px;aspect-ratio:1/1;object-fit:cover;width:100%;box-shadow:var(--shadow);background:#eee}
   @media(min-width:860px){.hero-grid{grid-template-columns:1.1fr 1fr}}
 
   .btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:var(--green);color:#fff;text-decoration:none;
@@ -131,11 +132,8 @@ e.head.appendChild(js)})(window,document,'sentinel','https://trackk.munecasdetel
       <p class="lead">Llévate los moldes listos para imprimir de vestidos, blusas, pantalones y accesorios — en tamaño real y con paso a paso — por un precio que solo verás en esta página.</p>
       <a class="btn" href="#oferta">QUIERO LOS MOLDES<small>Por solo US$ 7,90 · se agrega con 1 clic</small></a>
     </div>
-    <div class="collage">
-      <img src="/images/ropita-1-sm.webp" width="400" height="400" alt="Conjunto de ropita y zapatitos para muñeca de tela" fetchpriority="high">
-      <img src="/images/ropita-2-sm.webp" width="400" height="400" alt="Ropita para muñeca de tela">
-      <img src="/images/ropita-3-sm.webp" width="400" height="400" alt="Ropita para muñeca de tela">
-      <img src="/images/ropita-4-sm.webp" width="400" height="400" alt="Ropita para muñeca de tela">
+    <div class="collage collage-one">
+      <img src="/images/ropitas-looks-sm.webp" srcset="/images/ropitas-looks-sm.webp 640w, /images/ropitas-looks.webp 1000w" sizes="(min-width:860px) 480px, calc(100vw - 40px)" width="1000" height="1000" alt="Cuatro conjuntos de ropita para muñeca: vestido con gorro de rana, marinero, conjunto deportivo y vestido con gorro tejido" fetchpriority="high">
     </div>
   </div>
 </header>
